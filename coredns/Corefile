@@ -1,0 +1,12 @@
+.:53 {
+    errors
+    log
+    etcd {
+        path /skydns
+        endpoint http://etcd:2379
+        fallthrough
+    }
+    forward . 8.8.8.8:53 1.1.1.1:53
+    cache 3600
+    reload
+}

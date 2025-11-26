@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.4
+    container_name: etcd
+    command: >
+      /usr/local/bin/etcd
+      --data-dir=/etcd-data
+      --name=etcd1
+      --advertise-client-urls=http://etcd:2379
+      --listen-client-urls=http://0.0.0.0:2379
+      --initial-advertise-peer-urls=http://etcd:2380
+      --listen-peer-urls=http://0.0.0.0:2380
+      --initial-cluster=etcd1=http://etcd:2380
+    ports:
+      - "2379:2379"
+      - "2380:2380"
+    volumes:
+      - etcd_data:/etcd-data
+    network_mode: host
+
+  coredns:
+    image: docker.io/coredns/coredns:1.11.1
+    container_name: coredns
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    volumes:
+      - ./Corefile:/etc/coredns/Corefile
+    command: ["-conf", "/etc/coredns/Corefile"]
+    depends_on:
+      - etcd
+    network_mode: host
+
+volumes:
+  etcd_data:

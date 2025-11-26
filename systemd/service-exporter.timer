@@ -1,0 +1,9 @@
+[Unit]
+Description=Export the Lazycat APP
+
+[Timer]
+OnCalendar=*-*-* *:1/5:12
+Persistent=false
+
+[Install]
+WantedBy=timers.target

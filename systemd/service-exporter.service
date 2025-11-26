@@ -1,0 +1,8 @@
+[Unit]
+Description=Automatically Export Lazycat APP to the LAN
+
+[Service]
+Type=oneshot
+Environment="ETCD_HOST=etcd.example.com"
+Environment="SUBDOMAIN=lazybox.example.com"
+ExecStart=/usr/bin/python3 /root/service-exporter/service-exporter.py
